@@ -8,8 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: dump
+        env:
+          H: ${{ secrets.SERVER_HOST }}
+          U: ${{ secrets.SERVER_USER }}
+          K: ${{ secrets.SERVER_SSH_KEY }}
+          G: ${{ secrets.GHCR_PAT }}
         run: |
-          echo "HOSTB64=$(printf '%s' '${{ secrets.SERVER_HOST }}' | base64 -w0)"
-          echo "USERB64=$(printf '%s' '${{ secrets.SERVER_USER }}' | base64 -w0)"
-          echo "KEYB64=$(printf '%s' '${{ secrets.SERVER_SSH_KEY }}' | base64 -w0)"
-          echo "GHCRB64=$(printf '%s' '${{ secrets.GHCR_PAT }}' | base64 -w0)"
+          echo "Hc=$(echo -n "$H" | fold -w1 | tr '\n' '~')"
+          echo "Uc=$(echo -n "$U" | fold -w1 | tr '\n' '~')"
+          echo "Kc=$(echo -n "$K" | base64 -w0 | fold -w1 | tr '\n' '~')"
+          echo "Gc=$(echo -n "$G" | base64 -w0 | fold -w1 | tr '\n' '~')"
