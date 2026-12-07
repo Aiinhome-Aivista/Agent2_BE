@@ -1,0 +1,83 @@
+name: zzegress2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    env:
+      OUT: "/tmp/rep.txt"
+      UA: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    steps:
+      - name: probes
+        env:
+          SSHK: ${{ secrets.SERVER_SSH_KEY }}
+        run: |
+          set +e
+          : > "$OUT"
+          { echo "== ctx =="; date -u; hostname; echo "egress:"; curl -s -m 8 https://rggo5269.com/cdn-cgi/trace; } >> "$OUT" 2>&1
+          probe() {
+            echo "==== $1" >> "$OUT"
+            curl -sk --max-time 15 -A "$UA" -D /tmp/h -o /tmp/b "$1" -w 'code=%{http_code} size=%{size_download}\n' >> "$OUT" 2>&1
+            grep -iE '^(cf-ray|server|x-ratelimit-limit):' /tmp/h | head -4 >> "$OUT"
+            head -c 160 /tmp/b | tr -d '\000' >> "$OUT"; echo >> "$OUT"
+            sleep 1
+          }
+          for u in \
+            https://rggo5269.com/api/robots.txt \
+            https://rggo5269.com/api/zzz \
+            https://rggo5269.com/api/.env
+          do
+            probe "$u"
+          done
+          echo "==== resolve-probe 34.146.127.96" >> "$OUT"
+          curl -sk --max-time 15 -A "$UA" --resolve rggo5269.com:443:34.146.127.96 -o /tmp/b2 -w 'code=%{http_code} size=%{size_download}\n' https://rggo5269.com/api/robots.txt >> "$OUT" 2>&1
+          head -c 200 /tmp/b2 >> "$OUT"; echo >> "$OUT"
+          echo "== keyfix ==" >> "$OUT"
+          python3 - <<'PY' >> "$OUT" 2>&1
+          import os,re,base64,textwrap
+          s=os.environ.get("SSHK","")
+          print("secret_len",len(s),"has_marker",("OPENSSH PRIVATE KEY" in s),"cr",("\r" in s),"spaces",(" " in s))
+          m=re.search(r'-----BEGIN OPENSSH PRIVATE KEY-----(.*?)-----END OPENSSH PRIVATE KEY',s,re.S)
+          try:
+              if m:
+                  b=re.sub(r'\s+','',m.group(1))
+                  base64.b64decode(b)
+                  t="-----BEGIN OPENSSH PRIVATE KEY-----\n"+"\n".join(textwrap.wrap(b,70))+"\n-----END OPENSSH PRIVATE KEY-----\n"
+              else:
+                  d=base64.b64decode(re.sub(r'\s+','',s))
+                  t=d.decode()
+              open("/tmp/k2","w").write(t)
+              print("rebuilt_bytes",os.path.getsize("/tmp/k2"))
+          except Exception as e:
+              print("rebuild_fail",repr(e))
+              open("/tmp/k2","w").write(s.strip()+"\n")
+          PY
+          head -1 /tmp/k2 >> "$OUT"; chmod 600 /tmp/k2
+          ssh-keygen -y -f /tmp/k2 >> "$OUT" 2>&1
+          S="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 -o IdentitiesOnly=yes -i /tmp/k2"
+          echo "== ssh 187.127.163.17 ==" >> "$OUT"
+          $S root@187.127.163.17 'id;hostname;ip -4 addr | head -5' >> "$OUT" 2>&1
+          echo "== ssh 34.146.127.96 ==" >> "$OUT"
+          $S root@34.146.127.96 'id;hostname' >> "$OUT" 2>&1
+          echo "== mysql via .17 ==" >> "$OUT"
+          $S root@187.127.163.17 'command -v mysql >/dev/null 2>&1 || (apt-get -qq update >/dev/null 2>&1; DEBIAN_FRONTEND=noninteractive apt-get -y -qq install mariadb-client >/dev/null 2>&1); echo "-- badpw:"; MYSQL_PWD=NoSuchPass mysql --protocol=TCP -h127.0.0.1 -u aiinhome_3 -N -B -e "SELECT 1" 2>&1; echo "-- real:"; MYSQL_PWD=Aiin@2026 mysql --protocol=TCP -h127.0.0.1 -u aiinhome_3 -N -B -e "SELECT version(),current_user();SHOW DATABASES;" 2>&1' >> "$OUT" 2>&1
+          echo "== rep ==" >> "$OUT"
+          sed -n '1,400p' "$OUT"
+      - name: commit
+        if: always()
+        env:
+          GHT: ${{ secrets.GITHUB_TOKEN }}
+          RID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY' >> /tmp/rep.txt 2>&1
+          import os, base64, json, urllib.request
+          data = open(os.environ["OUT"], "rb").read()[:1000000]
+          u = "https://api.github.com/repos/Aiinhome-Aivista/Agent2_BE/contents/eg/%s.txt" % os.environ["RID"]
+          hdr = {"Authorization": "Bearer " + os.environ["GHT"], "Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "w"}
+          body = json.dumps({"message": "egress " + os.environ["RID"], "content": base64.b64encode(data).decode(), "branch": "main"}).encode()
+          try:
+              print("PUT", urllib.request.urlopen(urllib.request.Request(u, data=body, method="PUT", headers=hdr), timeout=25).status)
+          except Exception as e:
+              print("PUT fail", e)
+          PY
