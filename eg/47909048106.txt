@@ -1,0 +1,72 @@
+== ctx ==
+Mon Dec  7 20:14:32 UTC 2026
+runnervm5g69j
+egress:
+fl=1177f45
+h=rggo5269.com
+ip=9.169.198.147
+ts=1796674473.000
+visit_scheme=https
+uag=curl/8.18.0
+colo=DFW
+sliver=none
+http=http/2
+loc=US
+tls=TLSv1.3
+sni=plaintext
+warp=off
+gateway=off
+rbi=off
+kex=X25519MLKEM768
+==== https://rggo5269.com/api/robots.txt
+code=403 size=4547
+server: cloudflare
+cf-ray: a66632819a7f7c9e-DFW
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endi
+==== https://rggo5269.com/api/zzz
+code=403 size=4547
+server: cloudflare
+cf-ray: a6663288bebb31b1-DFW
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endi
+==== https://rggo5269.com/api/.env
+code=403 size=4547
+server: cloudflare
+cf-ray: a666328fec798b0a-DFW
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endi
+==== resolve-probe 34.146.127.96
+code=403 size=17
+error code: 1034
+
+== keyfix ==
+secret_len 410 has_marker True cr False spaces True
+rebuilt_bytes 411
+-----BEGIN OPENSSH PRIVATE KEY-----
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILXwBtMRjFlgmoL+WEjmnGoJEt8wjyim3z3E6yceavYq github-actions-deploy
+== ssh 187.127.163.17 ==
+Warning: Permanently added '187.127.163.17' (ED25519) to the list of known hosts.
+uid=0(root) gid=0(root) groups=0(root)
+srv1645631
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP group default qlen 1000
+    altname enp0s18
+== ssh 34.146.127.96 ==
+Warning: Permanently added '34.146.127.96' (ED25519) to the list of known hosts.
+root@34.146.127.96: Permission denied (publickey).
+== mysql via .17 ==
+Warning: Permanently added '187.127.163.17' (ED25519) to the list of known hosts.
+-- badpw:
+ERROR 1045 (28000): Access denied for user 'aiinhome_3'@'localhost' (using password: YES)
+-- real:
+8.0.46-0ubuntu0.24.04.5	aiinhome_3@localhost
+information_schema
+myapp
+performance_schema
+== rep ==
