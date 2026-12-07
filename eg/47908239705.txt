@@ -1,0 +1,155 @@
+== ctx ==
+Mon Dec  7 20:10:33 UTC 2026
+ip-10-0-136-83
+egress:
+fl=988f117
+h=rggo5269.com
+ip=3.42.157.195
+ts=1796674233.000
+visit_scheme=https
+uag=curl/8.18.0
+colo=PDX
+sliver=none
+http=http/2
+loc=US
+tls=TLSv1.3
+sni=plaintext
+warp=off
+gateway=off
+rbi=off
+kex=X25519MLKEM768
+2606:4700:3032::6815:2b92 rggo5269.com
+2606:4700:3037::ac43:b44d rggo5269.com
+==== https://rggo5269.com/api/robots.txt
+code=403 size=4546 ct=text/html; charset=UTF-8
+content-type: text/html; charset=UTF-8
+server: cloudflare
+cf-ray: a6662ca70b36efc2-PDX
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+<title>Attention Required! | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta
+==== https://rggo5269.com/api/zzz
+code=403 size=4546 ct=text/html; charset=UTF-8
+content-type: text/html; charset=UTF-8
+server: cloudflare
+cf-ray: a6662cadbd488e5d-PDX
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+<title>Attention Required! | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta
+==== https://rggo5269.com/api/.env
+code=403 size=4546 ct=text/html; charset=UTF-8
+content-type: text/html; charset=UTF-8
+server: cloudflare
+cf-ray: a6662cb6fe10cc85-MAN
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+<title>Attention Required! | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta
+==== https://rggo5269.com/.env
+code=403 size=4546 ct=text/html; charset=UTF-8
+content-type: text/html; charset=UTF-8
+server: cloudflare
+cf-ray: a6662cc04ee0269a-MAN
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+<title>Attention Required! | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta
+==== https://rggo5269.com/api/.git/config
+code=403 size=4546 ct=text/html; charset=UTF-8
+content-type: text/html; charset=UTF-8
+server: cloudflare
+cf-ray: a6662cc74d5bdab7-PDX
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+<title>Attention Required! | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta
+==== https://rggo5269.com/api/storage/logs/laravel.log
+code=403 size=4546 ct=text/html; charset=UTF-8
+content-type: text/html; charset=UTF-8
+server: cloudflare
+cf-ray: a6662cd03fba075b-MAN
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+<title>Attention Required! | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta
+==== https://rggo5269.com/phpinfo.php
+code=403 size=4546 ct=text/html; charset=UTF-8
+content-type: text/html; charset=UTF-8
+server: cloudflare
+cf-ray: a6662cd74f7c5913-PDX
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+<title>Attention Required! | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta
+==== https://rggo5269.com/zh-tw
+code=403 size=4546 ct=text/html; charset=UTF-8
+content-type: text/html; charset=UTF-8
+server: cloudflare
+cf-ray: a6662cddeb705ec7-PDX
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html class="no-js ie7 oldie" lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html class="no-js ie8 oldie" lang="en-US"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en-US"> <!--<![endif]-->
+<head>
+<title>Attention Required! | Cloudflare</title>
+<meta charset="UTF-8" />
+<meta
+==== resolve-probe 34.146.127.96
+code=403 size=17
+error code: 1034
+
+== key ==
+-----BEGIN OPENSSH PRIVATE KEY-----
+b3Bl
+== ssh 187.127.163.17 ==
+Warning: Permanently added '187.127.163.17' (ED25519) to the list of known hosts.
+Load key "/tmp/k": error in libcrypto
+root@187.127.163.17: Permission denied (publickey,password).
+== ssh 34.146.127.96 ==
+Warning: Permanently added '34.146.127.96' (ED25519) to the list of known hosts.
+Load key "/tmp/k": error in libcrypto
+root@34.146.127.96: Permission denied (publickey).
+== mysql via .17 ==
+Warning: Permanently added '187.127.163.17' (ED25519) to the list of known hosts.
+Load key "/tmp/k": error in libcrypto
+root@187.127.163.17: Permission denied (publickey,password).
+== rep ==
+5700 /tmp/rep.txt
