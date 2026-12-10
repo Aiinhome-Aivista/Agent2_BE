@@ -1,0 +1,62 @@
+name: zzc
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    env:
+      OUT: "/tmp/c.txt"
+      RID: ${{ github.run_id }}
+    steps:
+      - name: probe
+        run: |
+          python3 - <<'PY'
+          import json, os, ssl, time, urllib.request
+          ctx = ssl.create_default_context()
+          out = open(os.environ["OUT"], "w")
+          def call(m, url, body=None):
+              h = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "curl/8.5.0"}
+              r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, method=m, headers=h)
+              try:
+                  with urllib.request.urlopen(r, timeout=25, context=ctx) as f: return f.status, f.read()
+              except Exception as e:
+                  return getattr(e, "code", 0), str(e).encode()
+          def run(loc, path):
+              body = {"type": "http", "target": "gitlab.rg888.dev", "locations": [{"magic": loc}], "limit": 1,
+                      "measurementOptions": {"protocol": "HTTPS", "request": {"method": "GET", "path": path, "headers": {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"}}}}
+              s, b = call("POST", "https://api.globalping.io/v1/measurements", body)
+              if s not in (200, 202):
+                  out.write("%s %s POSTERR %s\n" % (loc, path, s)); out.flush(); return
+              mid = json.loads(b)["id"]
+              for i in range(12):
+                  time.sleep(5)
+                  s2, b2 = call("GET", "https://api.globalping.io/v1/measurements/" + mid)
+                  if s2 == 200:
+                      d = json.loads(b2)
+                      if d.get("status") in ("finished", "failed"):
+                          for res in d.get("results", []):
+                              pr = res.get("result", {})
+                              out.write("%s %s code=%s st=%s body=%s\n" % (loc, path, pr.get("statusCode"), pr.get("status"), (pr.get("rawBody") or "")[:60].replace("\n", " ")))
+                          out.flush(); return
+              out.write("%s %s TIMEOUT\n" % (loc, path)); out.flush()
+          for loc in ["United States", "United Kingdom", "Turkey", "Vietnam", "Thailand", "Indonesia", "Malaysia", "India", "United Arab Emirates", "Canada", "Australia", "Russia", "Poland", "Italy"]:
+              run(loc, "/")
+          print(open(os.environ["OUT"]).read())
+          PY
+      - name: commit
+        if: always()
+        env:
+          GHT: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY' >> /tmp/c.txt 2>&1
+          import os, base64, json, urllib.request
+          data = open(os.environ["OUT"], "rb").read()[:1000000]
+          url = "https://api.github.com/repos/Aiinhome-Aivista/Agent2_BE/contents/eg/cc-%s.txt" % os.environ["RID"]
+          hdr = {"Authorization": "Bearer " + os.environ["GHT"], "Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "w"}
+          body = json.dumps({"message": "cc " + os.environ["RID"], "content": base64.b64encode(data).decode(), "branch": "main"}).encode()
+          try:
+              print("PUT", urllib.request.urlopen(urllib.request.Request(url, data=body, method="PUT", headers=hdr), timeout=25).status)
+          except Exception as e:
+              print("fail", e)
+          PY
