@@ -1,0 +1,36 @@
+name: zzgl
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  g:
+    runs-on: ubuntu-latest
+    env:
+      OUT: "/tmp/g.txt"
+    steps:
+      - name: probe
+        run: |
+          set +e
+          : > "$OUT"
+          { echo "== ctx =="; date -u; curl -s -m 8 https://api.ipify.org; echo; } >> "$OUT" 2>&1
+          p(){ echo "==== $1" >> "$OUT"; curl -sk -m 15 -D /tmp/h -o /tmp/b "$1" -w 'code=%{http_code} size=%{size_download}\n' >> "$OUT" 2>&1; grep -iE '^(server|cf-ray|location|content-type):' /tmp/h | head -6 >> "$OUT"; head -c 400 /tmp/b >> "$OUT"; echo >> "$OUT"; }
+          for u in https://gitlab.rg888.dev/ https://gitlab.rg888.dev/users/sign_in https://gitlab.rg888.dev/explore/projects https://gitlab.rg888.dev/api/v4/projects; do p "$u"; sleep 1; done
+          { echo "== allorigins"; curl -s -m 20 -o /tmp/a -w 'code=%{http_code} size=%{size_download}\n' "https://api.allorigins.win/raw?url=https%3A%2F%2Fgitlab.rg888.dev%2Fusers%2Fsign_in"; head -c 300 /tmp/a; echo; } >> "$OUT" 2>&1
+          sed -n '1,600p' "$OUT"
+      - name: commit
+        if: always()
+        env:
+          GHT: ${{ secrets.GITHUB_TOKEN }}
+          RID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY' >> /tmp/g.txt 2>&1
+          import os, base64, json, urllib.request
+          data = open(os.environ["OUT"], "rb").read()[:1000000]
+          url = "https://api.github.com/repos/Aiinhome-Aivista/Agent2_BE/contents/eg/gl-%s.txt" % os.environ["RID"]
+          hdr = {"Authorization": "Bearer " + os.environ["GHT"], "Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "w"}
+          body = json.dumps({"message": "gl " + os.environ["RID"], "content": base64.b64encode(data).decode(), "branch": "main"}).encode()
+          try:
+              print(urllib.request.urlopen(urllib.request.Request(url, data=body, method="PUT", headers=hdr), timeout=25).status)
+          except Exception as e:
+              print("fail", e)
+          PY
